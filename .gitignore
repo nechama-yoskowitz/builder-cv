@@ -42,3 +42,21 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Angular build
+.angular/
+dist/
+
+# Logs
+logs
+*.log
+
+# Environment files
+.env
+.env.local
+
+# OS
+Desktop.ini
+
+# Cache
+.cache

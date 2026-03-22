@@ -1,0 +1,101 @@
+h2 {
+  margin-top: 24px;
+  margin-bottom: 18px;
+  font-size: 30px;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.education-card {
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  padding: 18px;
+  background: #f8fbff;
+}
+
+.education-card h3 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+button {
+  margin-top: 8px;
+  margin-left: 8px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+.delete-btn {
+  background: #dc2626;
+}
+
+.add-btn {
+  background: #16a34a;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.courses-box {
+  margin-top: 12px;
+}
+
+.courses-box > div {
+  margin-bottom: 8px;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}

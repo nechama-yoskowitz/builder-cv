@@ -1,0 +1,74 @@
+<h2>השכלה</h2>
+
+<form [formGroup]="educationForm" class="form-box">
+  <div formArrayName="educationItems">
+    <div
+      class="education-card"
+      *ngFor="let item of educationItems.controls; let i = index"
+      [formGroupName]="i"
+    >
+      <h3>פריט השכלה {{ i + 1 }}</h3>
+
+      <label>מוסד לימודים</label>
+      <input type="text" formControlName="institution" (input)="emitData()" />
+
+      <label>סוג תואר</label>
+      <select formControlName="degreeType" (change)="emitData()">
+        <option value="">בחרי</option>
+        <option value="תעודה">תעודה</option>
+        <option value="תואר ראשון">תואר ראשון</option>
+        <option value="תואר שני">תואר שני</option>
+        <option value="דוקטורט">דוקטורט</option>
+      </select>
+
+      <label>תחום לימודים</label>
+      <input type="text" formControlName="fieldOfStudy" (input)="emitData()" />
+
+      <label>תאריך התחלה</label>
+      <input type="date" formControlName="startDate" (change)="emitData()" />
+
+      <label>סטטוס לימודים</label>
+      <select formControlName="status" (change)="onStatusChange(i)">
+        <option value="סיימתי">סיימתי</option>
+        <option value="לומדת כרגע">לומדת כרגע</option>
+      </select>
+
+      <div *ngIf="educationItems.at(i).get('status')?.value !== 'לומדת כרגע'">
+        <label>תאריך סיום</label>
+        <input type="date" formControlName="endDate" (change)="emitData()" />
+      </div>
+
+      <label>ממוצע ציונים</label>
+      <input type="number" formControlName="gradeAverage" (input)="emitData()" />
+
+      <label>הצטיינות</label>
+      <input type="checkbox" formControlName="excellence" (change)="emitData()" />
+
+      <label>תיאור קצר</label>
+      <textarea formControlName="description" (input)="emitData()"></textarea>
+
+      <div formArrayName="courses" class="courses-box">
+        <label>קורסים מרכזיים</label>
+
+        <div *ngFor="let course of getCourses(i).controls; let j = index">
+          <input [formControlName]="j" type="text" (input)="emitData()" />
+          <button type="button" (click)="removeCourse(i, j)">מחק קורס</button>
+        </div>
+
+        <button type="button" (click)="addCourse(i)">הוסף קורס</button>
+      </div>
+
+      <div class="error" *ngIf="educationItems.at(i).errors?.['invalidDateRange']">
+        תאריך סיום חייב להיות מאוחר מתאריך התחלה
+      </div>
+
+      <button type="button" class="delete-btn" (click)="removeEducationItem(i)">
+        מחק פריט השכלה
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="add-btn" (click)="addEducationItem()">
+    הוסף פריט השכלה
+  </button>
+</form>

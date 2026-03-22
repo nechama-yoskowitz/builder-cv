@@ -1,0 +1,29 @@
+<h2>תצוגת קורות חיים</h2>
+
+<div class="cv-box">
+  <h3>פרטים אישיים</h3>
+  <p><strong>שם מלא:</strong> {{ personalData?.fullName }}</p>
+  <p><strong>אימייל:</strong> {{ personalData?.email }}</p>
+  <p><strong>טלפון:</strong> {{ personalData?.phone }}</p>
+  <p><strong>תיאור:</strong> {{ personalData?.summary }}</p>
+
+  <h3>השכלה</h3>
+
+  <div *ngFor="let edu of educationList" class="edu-preview">
+    <p><strong>מוסד:</strong> {{ edu.institution }}</p>
+    <p><strong>תואר:</strong> {{ edu.degreeType }}</p>
+    <p><strong>תחום:</strong> {{ edu.fieldOfStudy }}</p>
+    <p><strong>התחלה:</strong> {{ edu.startDate }}</p>
+    <p><strong>סיום:</strong> {{ edu.status === 'לומדת כרגע' ? 'לומדת כרגע' : edu.endDate }}</p>
+    <p><strong>ממוצע:</strong> {{ edu.gradeAverage }}</p>
+    <p><strong>הצטיינות:</strong> {{ edu.excellence ? 'כן' : 'לא' }}</p>
+    <p><strong>תיאור:</strong> {{ edu.description }}</p>
+
+    <div>
+      <strong>קורסים:</strong>
+      <ul>
+        <li *ngFor="let c of edu.courses">{{ c }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
